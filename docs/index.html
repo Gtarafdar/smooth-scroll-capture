@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smooth Scroll + Capture · smooth page scrolling and tab recording for Chrome</title>
+  <meta name="description" content="A free Chrome extension that scrolls any page smoothly to the bottom over the time you set, with a start countdown, and records the tab to WebM in one click. Works in the WPBakery frontend editor. No tracking." />
+  <meta name="color-scheme" content="dark" />
+
+  <meta property="og:title" content="Smooth Scroll + Capture" />
+  <meta property="og:description" content="Smooth, hands-free page scrolling with a countdown, plus one-click tab recording. Free Chrome extension." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/icon.png" />
+
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <!-- ====== NAV ====== -->
+  <header class="shell">
+    <nav class="nav" aria-label="Primary">
+      <div class="nav__inner">
+        <a class="brand" href="#top">
+          <img src="assets/icon.png" alt="" width="28" height="28" />
+          Smooth&nbsp;Scroll
+        </a>
+        <div class="nav__links">
+          <a href="#how">How it works</a>
+          <a href="#features">Features</a>
+          <a href="#install">Install</a>
+          <a href="#faq">FAQ</a>
+          <a href="#about">About</a>
+        </div>
+        <div class="nav__cta">
+          <a class="btn btn--primary" href="downloads/smooth-scroll-capture-v1.4.0.zip" download>Download</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="shell">
+    <!-- ====== HERO ====== -->
+    <section class="hero">
+      <div>
+        <span class="hero__kicker"><span class="dot" aria-hidden="true"></span> Chrome extension · free &amp; open source</span>
+        <h1>Scroll any page.<br /><em>Smoothly.</em> Record it.</h1>
+        <p class="hero__lede">
+          Set a duration, hit start, and the page glides to the bottom at a perfectly even
+          speed. Add a delay for a countdown, or record the tab in one click and get a
+          video file when the scroll ends.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="downloads/smooth-scroll-capture-v1.4.0.zip" download>
+            Download for Chrome <span class="btn__sub">· .zip · 17&nbsp;KB</span>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="#how">See how it works</a>
+        </div>
+        <div class="hero__meta">
+          <span><b>v1.4.0</b></span>
+          <span><b>Chrome 116+</b> · Manifest V3</span>
+          <span><b>No tracking</b></span>
+        </div>
+      </div>
+
+      <figure class="shot hero__figure">
+        <img src="assets/shot-popup.png" alt="The extension popup with Duration and Start delay fields, scroll buttons and recording buttons." width="344" height="420" fetchpriority="high" />
+        <figcaption>Everything lives in one small popup.</figcaption>
+      </figure>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ====== HOW IT WORKS ====== -->
+    <section class="section" id="how">
+      <div class="section__head reveal">
+        <h2 class="section-title">Three clicks to a clean scroll</h2>
+        <p class="lede">No timeline, no keyframes. Tell it how long, and it does the rest.</p>
+      </div>
+
+      <ol class="steps reveal">
+        <li class="step">
+          <span class="step__n">01</span>
+          <h3>Set the timing</h3>
+          <p>Choose how many seconds the scroll should take, and an optional start delay. Both are remembered for next time.</p>
+        </li>
+        <li class="step">
+          <span class="step__n">02</span>
+          <h3>Count down, then glide</h3>
+          <p>A "Starting in 3, 2, 1" badge appears on the page, then it scrolls from where you are to the very bottom at an even speed.</p>
+        </li>
+        <li class="step">
+          <span class="step__n">03</span>
+          <h3>Or record it</h3>
+          <p>Click Start Recording and it records the tab with sound while it scrolls, then saves a <code>.webm</code> to your Downloads.</p>
+        </li>
+      </ol>
+
+      <div class="tour">
+        <div class="tour__figs reveal">
+          <figure class="shot shot--wide">
+            <img src="assets/shot-countdown.png" alt="A web page with a dark Starting in 3 countdown badge in the top right corner." width="1200" height="720" loading="lazy" />
+            <figcaption>The countdown gives you time to get ready</figcaption>
+          </figure>
+        </div>
+        <div class="tour__copy reveal">
+          <h3>Made for the moment before you hit record</h3>
+          <p>Use the start delay to move your mouse out of the shot, switch windows, or start your own recorder like Screen Studio, Loom or QuickTime.</p>
+          <p>Prefer to keep it all in one place? The built-in recorder starts instantly, keeps the tab's sound audible, and <strong>stops by itself</strong> when the scroll reaches the bottom.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ====== FEATURES ====== -->
+    <section class="section" id="features">
+      <div class="section__head reveal">
+        <h2 class="section-title">Small extension, careful details</h2>
+      </div>
+
+      <div class="features reveal">
+        <article class="feat feat--lead">
+          <span class="feat__tag">Smooth</span>
+          <h3>Perfectly even scrolling</h3>
+          <p>Scrolls from your current position to the bottom over exactly the time you set. No stutter, no speed-ups, no manual wheel work.</p>
+        </article>
+        <article class="feat feat--wide">
+          <span class="feat__tag">Page builders</span>
+          <h3>Works in the WPBakery editor</h3>
+          <p>In the frontend editor the page lives inside an iframe. The extension finds it and scrolls the real page instead of doing nothing.</p>
+        </article>
+
+        <article class="feat">
+          <span class="feat__tag">Timing</span>
+          <h3>Countdown delay</h3>
+          <p>An on-page badge counts down before the scroll starts.</p>
+        </article>
+        <article class="feat">
+          <span class="feat__tag">Memory</span>
+          <h3>Remembers settings</h3>
+          <p>Your duration and delay are filled in the next time you open it.</p>
+        </article>
+        <article class="feat">
+          <span class="feat__tag">Control</span>
+          <h3>Stop any time</h3>
+          <p>Stop cancels the scroll, even mid-countdown.</p>
+        </article>
+
+        <article class="feat feat--wide">
+          <span class="feat__tag">Recording</span>
+          <h3>One-click tab recording</h3>
+          <p>Records the tab's video and sound in sync with the scroll and saves a WebM file automatically. A red REC badge on the icon shows when it's live.</p>
+        </article>
+        <article class="feat feat--wide">
+          <span class="feat__tag">Reliable</span>
+          <h3>Keeps going if the popup closes</h3>
+          <p>Recording runs in a hidden extension page, so clicking away from the popup doesn't cut your video short.</p>
+        </article>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ====== WHY ====== -->
+    <section class="section" id="why">
+      <div class="section__head reveal">
+        <h2 class="section-title">Why you'd want it</h2>
+        <p class="lede">Scrolling a page by hand on camera always looks a little shaky. This makes it look deliberate.</p>
+      </div>
+
+      <div class="benefits reveal">
+        <div class="benefit">
+          <span class="benefit__mark">→</span>
+          <div>
+            <h3>Product demos &amp; landing page videos</h3>
+            <p>A steady, top-to-bottom pass shows the whole page the way it was designed to be read.</p>
+          </div>
+        </div>
+        <div class="benefit">
+          <span class="benefit__mark">→</span>
+          <div>
+            <h3>Page builder walkthroughs</h3>
+            <p>Show a layout built in WPBakery or any builder, right from the editor, without leaving it.</p>
+          </div>
+        </div>
+        <div class="benefit">
+          <span class="benefit__mark">→</span>
+          <div>
+            <h3>Client previews &amp; social clips</h3>
+            <p>A smooth scroll of a finished site is the fastest way to share work in progress.</p>
+          </div>
+        </div>
+        <div class="benefit">
+          <span class="benefit__mark">→</span>
+          <div>
+            <h3>Repeatable takes</h3>
+            <p>Same speed every time, so a retake looks exactly like the first one.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ====== PRIVACY ====== -->
+    <section class="section" id="privacy">
+      <div class="secure">
+        <div class="section__head reveal" style="margin-bottom:0">
+          <h2 class="section-title">Private by design</h2>
+          <p class="lede">It does its job in your browser and nowhere else.</p>
+        </div>
+
+        <div class="secure__list reveal">
+          <div class="secure__item">
+            <svg class="shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            <div>
+              <h3>No network requests</h3>
+              <p>No analytics, no telemetry, no servers. The extension never sends anything anywhere.</p>
+            </div>
+          </div>
+          <div class="secure__item">
+            <svg class="shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <div>
+              <h3>Recordings stay on your computer</h3>
+              <p>Videos are made in your browser and saved straight to your Downloads folder.</p>
+            </div>
+          </div>
+          <div class="secure__item">
+            <svg class="shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+            <div>
+              <h3>Only acts when you click</h3>
+              <p>It runs on the tab you opened the popup on, only when you press a button.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ====== INSTALL ====== -->
+    <section class="section" id="install">
+      <div class="section__head reveal">
+        <h2 class="section-title">Install in about a minute</h2>
+      </div>
+
+      <div class="reqs">
+        <dl class="spec reveal">
+          <div class="spec__row"><dt>Browser</dt><dd>Google Chrome 116 or newer</dd></div>
+          <div class="spec__row"><dt>Version</dt><dd>1.4.0 · Manifest V3</dd></div>
+          <div class="spec__row"><dt>Download</dt><dd>≈ 17&nbsp;KB · .zip</dd></div>
+          <div class="spec__row"><dt>Recording</dt><dd>WebM, video + tab sound</dd></div>
+          <div class="spec__row"><dt>Price</dt><dd>Free &amp; open source (MIT)</dd></div>
+        </dl>
+
+        <div class="reveal">
+          <pre class="code"><span class="c"># 1.</span> Download and unzip <b>smooth-scroll-capture-v1.4.0.zip</b>
+<span class="c"># 2.</span> Open <b>chrome://extensions</b>
+<span class="c"># 3.</span> Turn on <b>Developer mode</b> (top right)
+<span class="c"># 4.</span> Click <b>Load unpacked</b>, pick the unzipped folder
+<span class="c"># 5.</span> Pin the icon, open any page, click it</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== DOWNLOAD CTA ====== -->
+    <section class="section--tight">
+      <div class="download reveal">
+        <h2>Make every scroll look intentional.</h2>
+        <p>Free, tiny, and private. Install it once and it's there whenever you need a clean pass down a page.</p>
+        <div class="download__actions">
+          <a class="btn btn--primary btn--lg" href="downloads/smooth-scroll-capture-v1.4.0.zip" download>Download the ZIP</a>
+          <a class="btn btn--ghost btn--lg" href="https://github.com/Gtarafdar/smooth-scroll-capture">View source on GitHub</a>
+        </div>
+        <p class="download__note">v1.4.0 · Chrome 116+ · Manifest V3 · 17&nbsp;KB</p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ====== FAQ ====== -->
+    <section class="section" id="faq">
+      <div class="section__head reveal">
+        <h2 class="section-title">Questions, answered</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>Is it free?</summary>
+          <p>Yes. It's free and open source under the MIT license. If it saves you time, a GitHub star or a small donation is appreciated, never required.</p>
+        </details>
+        <details>
+          <summary>Why doesn't it scroll on some pages?</summary>
+          <p>It scrolls the page itself, or a same-site iframe when the page has none, like the WPBakery frontend editor. Pages that scroll inside a custom inner box, or inside an iframe from another site, can't be scrolled this way. Chrome's own pages (<code>chrome://</code>) and the Chrome Web Store are off-limits to every extension.</p>
+        </details>
+        <details>
+          <summary>What format are the recordings? Can I get MP4?</summary>
+          <p>Chrome records WebM. To convert, use HandBrake, CloudConvert, or <code>ffmpeg -i in.webm -c:v libx264 -c:a aac out.mp4</code>.</p>
+        </details>
+        <details>
+          <summary>Does it record sound?</summary>
+          <p>Yes, it records the tab's sound, and keeps it playing so you can still hear the tab while recording.</p>
+        </details>
+        <details>
+          <summary>Will the countdown appear in my video?</summary>
+          <p>Yes, if you set a start delay, because recording starts right away. Set the delay to 0 for a recording without it.</p>
+        </details>
+        <details>
+          <summary>What happens if I close the popup while recording?</summary>
+          <p>Nothing bad. Recording keeps going in the background and stops by itself when the scroll ends. The red REC badge on the icon shows it's still live, and you can reopen the popup to stop it early.</p>
+        </details>
+        <details>
+          <summary>Is it on the Chrome Web Store?</summary>
+          <p>Not yet. For now you install it from the ZIP with Load unpacked, which takes about a minute. See the install steps above.</p>
+        </details>
+        <details>
+          <summary>How do I update it?</summary>
+          <p>Download the new ZIP, replace the old folder, then click the reload icon on the extension in <code>chrome://extensions</code>. Refresh any tabs you want to use it on.</p>
+        </details>
+        <details>
+          <summary>Does it collect any data?</summary>
+          <p>No. It makes no network requests. Your settings live in Chrome's local extension storage, and recordings go straight to your Downloads folder.</p>
+        </details>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ====== ABOUT THE MAKER ====== -->
+    <section class="section" id="about">
+      <div class="section__head reveal">
+        <h2 class="section-title">About the maker</h2>
+      </div>
+      <div class="about reveal">
+        <div class="about__aside">
+          <img class="about__photo" src="assets/gobinda.png" alt="Gobinda Tarafdar" width="180" height="180" loading="lazy" />
+          <div class="about__social">
+            <a class="social" href="https://x.com/Gtarafdarr" target="_blank" rel="noopener" aria-label="Follow Gobinda on X (Twitter)">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2H21.5l-7.5 8.57L22.5 22h-6.9l-4.86-6.36L5.2 22H1.94l8.02-9.17L1.5 2h7.07l4.4 5.82L18.244 2zm-1.21 18h1.81L7.04 3.9H5.1L17.034 20z"/></svg>
+            </a>
+            <a class="social" href="https://www.linkedin.com/in/gobinda-tarafdar/" target="_blank" rel="noopener" aria-label="Connect with Gobinda on LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM.5 8.5h4V24h-4V8.5zM8 8.5h3.83v2.12h.05c.53-1 1.84-2.12 3.78-2.12 4.04 0 4.79 2.66 4.79 6.12V24h-4v-6.7c0-1.6-.03-3.66-2.23-3.66-2.23 0-2.57 1.74-2.57 3.54V24H8V8.5z"/></svg>
+            </a>
+            <a class="social" href="https://github.com/Gtarafdar" target="_blank" rel="noopener" aria-label="Gobinda on GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            </a>
+            <a class="social" href="https://gtarafdar.com" target="_blank" rel="noopener" aria-label="Gobinda's website">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h3 class="about__name">Gobinda Tarafdar</h3>
+          <p class="about__role">WordPress product marketer · stubborn problem-solver · lifelong Harry Potter devotee</p>
+          <div class="about__bio">
+            <p>By day I market <a href="https://wpbakery.com/">WPBakery</a>, the page builder that quietly powers a sizeable corner of the WordPress universe. Before that, I helped a single plugin cross <strong>400,000+ active users</strong> through positioning, user research, and a relentless focus on what actually moves the needle.</p>
+            <p>When the day-job owl flies home, I build the small tools I keep wishing already existed. They run on the Mac or in Chrome, and they stay there. Smooth Scroll + Capture is one of them: I needed clean scroll videos of WPBakery pages, and nothing did it right.</p>
+          </div>
+
+          <h3 class="subhead">More tools from the workshop</h3>
+          <div class="projects" style="margin-top:0">
+            <a class="project" href="https://github.com/Gtarafdar/FinderFlow">
+              <span class="project__name">FinderFlow <span>↗</span></span>
+              <p>The file manager I wanted Finder to be.</p>
+            </a>
+            <a class="project" href="https://github.com/Gtarafdar/porter">
+              <span class="project__name">Porter <span>↗</span></span>
+              <p>A private file bridge between Macs, no cloud.</p>
+            </a>
+            <a class="project" href="https://gtarafdar.github.io/auto-afk-slack/">
+              <span class="project__name">Auto AFK Slack <span>↗</span></span>
+              <p>Lock your Mac, Slack goes AFK.</p>
+            </a>
+            <a class="project" href="https://github.com/Gtarafdar/slack-teammate-local-time">
+              <span class="project__name">Teammate local time <span>↗</span></span>
+              <p>A teammate's hour next to their name in Slack.</p>
+            </a>
+            <a class="project" href="https://github.com/Gtarafdar/slack-agent-bridge">
+              <span class="project__name">Slack Agent Bridge <span>↗</span></span>
+              <p>Connect Cursor or Claude to Slack locally.</p>
+            </a>
+            <a class="project" href="https://github.com/Gtarafdar/aligner">
+              <span class="project__name">Aligner <span>↗</span></span>
+              <p>Measure a page and check WordPress builders.</p>
+            </a>
+            <a class="project" href="https://github.com/Gtarafdar/perfect">
+              <span class="project__name">Perfect <span>↗</span></span>
+              <p>Let Cursor work in your Chrome.</p>
+            </a>
+            <a class="project" href="https://github.com/Gtarafdar/last-sign-in">
+              <span class="project__name">Last Sign-In <span>↗</span></span>
+              <p>Remembers how you signed in, never the password.</p>
+            </a>
+            <a class="project" href="https://github.com/Gtarafdar/broken-link-checker">
+              <span class="project__name">Broken Link Checker <span>↗</span></span>
+              <p>Scans the page you're already on.</p>
+            </a>
+            <a class="project" href="https://github.com/Gtarafdar/linkedin-backspace-fix">
+              <span class="project__name">LinkedIn Backspace Fix <span>↗</span></span>
+              <p>Fixes Backspace in LinkedIn's editor.</p>
+            </a>
+            <a class="project" href="https://github.com/Gtarafdar/music-notation-block">
+              <span class="project__name">Music notation block <span>↗</span></span>
+              <p>Sheet music in the WordPress editor.</p>
+            </a>
+            <a class="project" href="https://github.com/Gtarafdar/ga4-guidebook">
+              <span class="project__name">GA4 guidebook <span>↗</span></span>
+              <p>A free guide to Google Analytics 4.</p>
+            </a>
+          </div>
+
+          <h3 class="subhead">And on the web</h3>
+          <div class="projects" style="margin-top:0">
+            <a class="project" href="https://wpbakery.com/">
+              <span class="project__name">WPBakery <span>↗</span></span>
+              <p>The page builder I do product marketing for.</p>
+            </a>
+            <a class="project" href="https://thedocscriber.com/">
+              <span class="project__name">Docscriber <span>↗</span></span>
+              <p>Documentation, conjured.</p>
+            </a>
+            <a class="project" href="https://therecaller.com/">
+              <span class="project__name">TheRecaller <span>↗</span></span>
+              <p>A memory charm for what you forget online.</p>
+            </a>
+            <a class="project" href="https://theeditra.com/">
+              <span class="project__name">TheEditra <span>↗</span></span>
+              <p>A video-editing cauldron of my own brewing.</p>
+            </a>
+            <a class="project" href="https://thequillpress.com/">
+              <span class="project__name">The Quill Press <span>↗</span></span>
+              <p>Tech news styled after the Daily Prophet.</p>
+            </a>
+            <a class="project" href="https://costlas.com/">
+              <span class="project__name">Costlas <span>↗</span></span>
+              <p>Cost of living for 140 countries &amp; 1,377 cities.</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ====== SUPPORT / STAR ====== -->
+    <section class="section--tight" id="support">
+      <div class="support reveal">
+        <h2>If it saves you a retake, give it a star</h2>
+        <p>Smooth Scroll + Capture is free and open source. A GitHub star helps others find it, and a small donation keeps the workshop lit.</p>
+        <div class="support__actions">
+          <a class="btn btn--primary btn--lg icon-btn" href="https://github.com/Gtarafdar/smooth-scroll-capture" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.95 6.18 6.8.62-5.13 4.5 1.54 6.65L12 16.9 5.84 20.45l1.54-6.65L2.25 8.8l6.8-.62L12 2z"/></svg>
+            Star on GitHub
+          </a>
+          <a class="btn btn--ghost btn--lg icon-btn" href="https://gtarafdar.com/donate" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            Donate
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer__inner">
+        <p class="footer__statement">Set the time. Hit start. Let the page glide.</p>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="#features">Features</a>
+          <a href="#faq">FAQ</a>
+          <a href="#about">About</a>
+          <a href="https://github.com/Gtarafdar/smooth-scroll-capture">GitHub</a>
+          <a href="https://gtarafdar.com">gtarafdar.com</a>
+          <a href="https://gtarafdar.com/donate">Donate</a>
+          <a href="https://x.com/Gtarafdarr">X</a>
+          <a href="https://www.linkedin.com/in/gobinda-tarafdar/">LinkedIn</a>
+        </nav>
+      </div>
+      <p class="footer__fine">Smooth Scroll + Capture · runs fully in your browser · makes no network requests. Chrome is a trademark of Google LLC; this project is independent and unofficial. WPBakery is mentioned as a supported editor.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('is-in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>
