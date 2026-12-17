@@ -35,6 +35,18 @@ Hit **Start Recording** instead and the extension records the current tab (video
 
 </div>
 
+## See it in action
+
+<div align="center">
+
+| A live landing page | Inside the WPBakery frontend editor |
+| :---: | :---: |
+| <a href="docs/assets/demo-scene1.mp4"><img src="docs/assets/demo-scene1-play.jpg" width="400" alt="Play demo: landing page scrolling smoothly" /></a> | <a href="docs/assets/demo-darkmode.mp4"><img src="docs/assets/demo-darkmode-play.jpg" width="400" alt="Play demo: dark page scrolling inside the WPBakery frontend editor" /></a> |
+
+<sub>Click a preview to play it, or watch both on the <a href="https://gtarafdar.github.io/smooth-scroll-capture/#demo">landing page</a>.</sub>
+
+</div>
+
 ## Features
 
 - **Even, smooth scrolling.** Scrolls from your current position to the bottom over exactly the time you set.
