@@ -667,3 +667,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .socials-row { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
 .socials-row .btn { padding: 0.6rem 1rem; font-size: var(--text-sm); }
 .steps { padding: 0; margin: 0; list-style: none; }
+.demos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); }
+.shot video { display: block; width: 100%; height: auto; background: #000; }
+@media (max-width: 920px) { .demos { grid-template-columns: minmax(0, 1fr); } }
