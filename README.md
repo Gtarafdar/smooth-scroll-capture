@@ -7,13 +7,13 @@
 **Smooth, hands-free page scrolling with a countdown, plus one-click tab recording.**
 A tiny Chrome extension for product demos, landing page videos and page builder walkthroughs.
 
-[![Download ZIP](https://img.shields.io/badge/download-v1.4.0%20ZIP-0b0b14?logo=googlechrome&logoColor=white)](https://github.com/Gtarafdar/smooth-scroll-capture/raw/main/docs/downloads/smooth-scroll-capture-v1.4.0.zip)
+[![Download ZIP](https://img.shields.io/badge/download-v1.4.1%20ZIP-0b0b14?logo=googlechrome&logoColor=white)](https://github.com/Gtarafdar/smooth-scroll-capture/raw/main/docs/downloads/smooth-scroll-capture-v1.4.1.zip)
 ![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-0b0b14?logo=googlechrome&logoColor=white)
 ![No tracking](https://img.shields.io/badge/data-stays%20local-0b0b14)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/Gtarafdar/smooth-scroll-capture?style=flat&logo=github&color=0b0b14)](https://github.com/Gtarafdar/smooth-scroll-capture/stargazers)
 
-[**⬇ Download the ZIP**](https://github.com/Gtarafdar/smooth-scroll-capture/raw/main/docs/downloads/smooth-scroll-capture-v1.4.0.zip)  ·  [**🌐 Landing page**](https://gtarafdar.github.io/smooth-scroll-capture/)  ·  [**⭐ Star**](https://github.com/Gtarafdar/smooth-scroll-capture)  ·  [**❤️ Donate**](https://gtarafdar.com/donate)
+[**⬇ Download the ZIP**](https://github.com/Gtarafdar/smooth-scroll-capture/raw/main/docs/downloads/smooth-scroll-capture-v1.4.1.zip)  ·  [**🌐 Landing page**](https://gtarafdar.github.io/smooth-scroll-capture/)  ·  [**⭐ Star**](https://github.com/Gtarafdar/smooth-scroll-capture)  ·  [**❤️ Donate**](https://gtarafdar.com/donate)
 
 `Chrome 116+` · `Manifest V3` · `≈ 17 KB` · `Free & open source (MIT)`
 
@@ -67,7 +67,7 @@ Hit **Start Recording** instead and the extension records the current tab (video
 
 ## Install
 
-1. [Download the ZIP](https://github.com/Gtarafdar/smooth-scroll-capture/raw/main/docs/downloads/smooth-scroll-capture-v1.4.0.zip) and unzip it.
+1. [Download the ZIP](https://github.com/Gtarafdar/smooth-scroll-capture/raw/main/docs/downloads/smooth-scroll-capture-v1.4.1.zip) and unzip it.
 2. Open `chrome://extensions`.
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and pick the unzipped `smooth-scroll-capture` folder.
@@ -90,12 +90,12 @@ Download the new ZIP, replace the old folder, then click the reload icon on the 
 
 | Permission | Why |
 | --- | --- |
-| `activeTab`, `scripting`, `tabs` | Run the scroll script on the tab you clicked the icon on |
+| `activeTab`, `scripting` | Run the scroll script on the tab you clicked the icon on |
 | `storage` | Remember your duration, delay and recording state |
 | `tabCapture`, `offscreen` | Record the current tab in a hidden extension page (required in Manifest V3) |
 | `downloads` | Save the finished recording to your Downloads folder |
 
-No permission is used to read or send your data anywhere.
+No permission is used to read or send your data anywhere. See the [privacy policy](https://gtarafdar.github.io/smooth-scroll-capture/privacy.html).
 
 ## FAQ
 
