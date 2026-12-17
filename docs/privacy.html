@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy · Smooth Scroll + Capture</title>
+  <meta name="description" content="Privacy policy for the Smooth Scroll + Capture Chrome extension. It collects no data and makes no network requests." />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .policy { max-width: 72ch; padding-block: var(--space-2xl) var(--space-3xl); }
+    .policy h1 { font-size: var(--text-display-s); margin-bottom: var(--space-sm); }
+    .policy h2 { font-size: var(--text-lg); margin: var(--space-xl) 0 var(--space-sm); }
+    .policy p, .policy li { color: var(--color-muted); }
+    .policy p + p { margin-top: var(--space-sm); }
+    .policy ul { list-style: disc; padding-left: 1.25rem; display: grid; gap: var(--space-xs); }
+    .policy strong { color: var(--color-ink); font-weight: 600; }
+    .policy code { font-family: var(--font-mono); font-size: .85em; background: var(--color-paper-2); border: 1px solid var(--color-rule-2); padding: 1px 6px; border-radius: 6px; color: var(--color-ink); }
+    .policy a { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: 3px; }
+    .policy .updated { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-neutral); }
+  </style>
+</head>
+<body>
+  <header class="shell">
+    <nav class="nav" aria-label="Primary">
+      <div class="nav__inner">
+        <a class="brand" href="./">
+          <img src="assets/icon.png" alt="" width="28" height="28" />
+          Smooth&nbsp;Scroll
+        </a>
+        <div class="nav__cta">
+          <a class="btn btn--ghost" href="./">Back to home</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <article class="policy">
+      <h1>Privacy Policy</h1>
+      <p class="updated">Smooth Scroll + Capture · last updated 17 December 2026</p>
+
+      <h2>The short version</h2>
+      <p><strong>Smooth Scroll + Capture does not collect, store, sell or share any personal data.</strong> It makes no network requests and has no analytics, tracking, accounts or servers. Everything it does happens inside your own browser.</p>
+
+      <h2>What the extension stores</h2>
+      <ul>
+        <li>Your <strong>Duration</strong> and <strong>Start delay</strong> settings, and whether a recording is currently running. These are kept in Chrome's local extension storage on your device so the popup can remember them. They never leave your computer.</li>
+      </ul>
+
+      <h2>Page content</h2>
+      <p>When you click <strong>Start Smooth Scroll</strong> or <strong>Start Recording</strong>, the extension runs a small script on the tab you are viewing. The script only measures the page height and scrolls it, and shows a countdown badge if you set a delay. It does not read, collect or send the text, forms or any other content of the page.</p>
+
+      <h2>Recordings</h2>
+      <p>When you choose to record, the video and sound of the current tab are captured inside your browser and saved as a <code>.webm</code> file to your Downloads folder. Recordings are never uploaded anywhere. You decide what to do with the file.</p>
+
+      <h2>Permissions and why they are needed</h2>
+      <ul>
+        <li><code>activeTab</code> and <code>scripting</code>: run the scroll script on the tab you clicked the extension on, only when you press a button.</li>
+        <li><code>storage</code>: remember your duration and delay settings, and the recording state.</li>
+        <li><code>tabCapture</code> and <code>offscreen</code>: record the current tab when you ask it to. Manifest V3 requires the recording to run in a hidden extension page.</li>
+        <li><code>downloads</code>: save the finished recording to your Downloads folder.</li>
+      </ul>
+
+      <h2>Third parties</h2>
+      <p>The extension does not use any third-party services, libraries that phone home, or advertising.</p>
+
+      <h2>Changes</h2>
+      <p>If this policy ever changes, the updated version will be published on this page with a new date.</p>
+
+      <h2>Contact</h2>
+      <p>Questions? Open an issue on <a href="https://github.com/Gtarafdar/smooth-scroll-capture/issues">GitHub</a> or reach out via <a href="https://gtarafdar.com">gtarafdar.com</a>.</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <p class="footer__fine">Smooth Scroll + Capture by Gobinda Tarafdar · <a href="./" style="color:inherit">Home</a> · <a href="https://github.com/Gtarafdar/smooth-scroll-capture" style="color:inherit">GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>
